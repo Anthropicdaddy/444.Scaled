@@ -37,7 +37,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         {/* HERO */}
-        <section className="relative overflow-hidden px-5 pb-18 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:pt-28">
+        <section data-hero className="relative overflow-hidden px-5 pb-18 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:pt-28">
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
             <div className="absolute bottom-0 left-[6%] h-44 w-44 rounded-full bg-teal/[0.05] blur-3xl" />
           </div>

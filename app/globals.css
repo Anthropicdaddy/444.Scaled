@@ -53,7 +53,21 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes hero-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10px, -14px, 0) scale(1.03); }
+}
+
+@keyframes hero-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-12px, 12px, 0) scale(0.98); }
+}
+
+.hero-circle-a { animation: hero-float-a 9s ease-in-out infinite; }
+.hero-circle-b { animation: hero-float-b 11s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+  .hero-circle-a, .hero-circle-b { animation: none; }
 }
