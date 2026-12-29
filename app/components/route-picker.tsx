@@ -85,13 +85,13 @@ export function RoutePicker() {
             href={`/contact?route=${encodeURIComponent(current.label)}`}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]"
           >
-            Book a consultation <span aria-hidden="true">↗</span>
+            Book a consultation
           </Link>
           <Link
             href={current.href}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-[14px] font-medium text-paper transition-colors hover:border-white/45 hover:bg-white/[0.04]"
           >
-            See this route <span aria-hidden="true">→</span>
+            See this route
           </Link>
         </div>
       </div>

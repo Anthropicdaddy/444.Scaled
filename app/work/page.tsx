@@ -53,7 +53,6 @@ export default function WorkPage() {
                 </p>
                 <div className="mt-8 inline-flex items-center gap-2 text-[14px] font-medium text-ink">
                   Read case study
-                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </div>
               </div>
             </Link>
@@ -74,7 +73,7 @@ export default function WorkPage() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]"
             >
-              Book a consultation <span aria-hidden="true">↗</span>
+              Book a consultation
             </Link>
           </div>
         </section>

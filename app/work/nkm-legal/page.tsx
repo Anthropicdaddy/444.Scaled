@@ -25,8 +25,7 @@ export default function NKMLegalCaseStudy() {
       <main>
         <section className="px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
           <div className="mx-auto max-w-[1240px]">
-            <Link href="/work" className="inline-flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-ink">
-              <span aria-hidden="true">←</span> Back to work
+            <Link href="/work" className="inline-flex items-center gap-2 text-[13px] font-medium text-muted transition-colors hover:text-ink">Back to work
             </Link>
 
             <div className="mt-8 max-w-[980px]">
@@ -51,10 +50,10 @@ export default function NKMLegalCaseStudy() {
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] sm:w-auto"
                 >
-                  Visit nkmlegaladvo.com <span aria-hidden="true">↗</span>
+                  Visit nkmlegaladvo.com
                 </a>
                 <Link href="/contact" className="inline-flex items-center gap-2 px-2 py-3 text-[14px] font-medium text-ink transition-colors hover:text-coral">
-                  Build something like this <span aria-hidden="true">→</span>
+                  Build something like this
                 </Link>
               </div>
             </div>
@@ -117,7 +116,7 @@ export default function NKMLegalCaseStudy() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[14px] font-medium text-paper underline decoration-white/20 underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40"
                 >
-                  See the live site <span aria-hidden="true">↗</span>
+                  See the live site
                 </a>
               </div>
             </div>
@@ -138,7 +137,7 @@ export default function NKMLegalCaseStudy() {
               href="/contact?route=For%20Businesses"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31]"
             >
-              Book a consultation <span aria-hidden="true">↗</span>
+              Book a consultation
             </Link>
           </div>
         </section>

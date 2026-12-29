@@ -121,7 +121,7 @@ export default function ServicesPage() {
                 Find your route
               </Link>
               <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]">
-                Book a consultation <span aria-hidden="true">↗</span>
+                Book a consultation
               </Link>
             </div>
           </div>

@@ -100,7 +100,6 @@ export function ContactForm({ initialRoute = "" }: { initialRoute?: string }) {
         <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <button type="submit" disabled={state === "submitting"} className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0">
             {state === "submitting" ? "Sending..." : "Send enquiry"}
-            {state !== "submitting" && <span aria-hidden="true">↗</span>}
           </button>
           <p className="text-[12px] leading-relaxed text-muted">We’ll reply by email. No mailing lists.</p>
         </div>

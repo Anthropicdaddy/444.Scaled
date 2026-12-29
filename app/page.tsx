@@ -65,14 +65,12 @@ export default function Home() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] sm:w-auto"
                 >
                   Start Making Money
-                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/routes"
                   className="group inline-flex items-center gap-2 px-2 py-3 text-[14px] font-medium text-ink transition-colors hover:text-coral"
                 >
                   Find your route
-                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </Link>
               </div>
             </div>
@@ -117,7 +115,7 @@ export default function Home() {
                 </p>
               </div>
               <Link href="/services" className="inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-coral">
-                All services <span aria-hidden="true">→</span>
+                All services
               </Link>
             </div>
 
@@ -130,7 +128,6 @@ export default function Home() {
                 >
                   <div className="mb-8 flex items-start justify-between gap-4">
                     <span className="font-display text-[12px] font-700 tracking-[0.08em] text-coral">0{index + 1}</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-[14px] text-muted transition-colors group-hover:border-coral/30 group-hover:text-coral" aria-hidden="true">↗</span>
                   </div>
                   <h3 className="font-display text-[1.35rem] font-700 leading-[1.1] tracking-[-0.03em] text-ink">{service.name}</h3>
                   <p className="mt-3 text-[15px] leading-[1.7] text-muted">{service.description}</p>
@@ -174,7 +171,7 @@ export default function Home() {
                 </h2>
               </div>
               <Link href="/work" className="inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-coral">
-                View work <span aria-hidden="true">→</span>
+                View work
               </Link>
             </div>
 
@@ -197,7 +194,6 @@ export default function Home() {
                 </p>
                 <div className="mt-10 flex items-center gap-2 text-[14px] font-medium text-ink">
                   Read the case study
-                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </div>
                 <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-coral/10" aria-hidden="true" />
               </Link>
@@ -216,7 +212,7 @@ export default function Home() {
                   rel="noopener noreferrer"
                   className="mt-10 inline-flex items-center gap-2 text-[14px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40"
                 >
-                  Visit nkmlegaladvo.com <span aria-hidden="true">↗</span>
+                  Visit nkmlegaladvo.com
                 </a>
               </div>
             </div>
@@ -242,7 +238,7 @@ export default function Home() {
                 href="/about"
                 className="mt-8 inline-flex items-center gap-2 text-[14px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40"
               >
-                More about us <span aria-hidden="true">→</span>
+                More about us
               </Link>
             </div>
 

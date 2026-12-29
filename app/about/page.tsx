@@ -110,7 +110,7 @@ export default function AboutPage() {
               <p className="mt-4 max-w-[520px] text-[16px] leading-[1.75] text-[#c9c9c4]">Tell us what you’re building. We’ll point you to the right route.</p>
             </div>
             <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]">
-              Book a consultation <span aria-hidden="true">↗</span>
+              Book a consultation
             </Link>
           </div>
         </section>

@@ -89,7 +89,7 @@ export default function RoutesPage() {
                     href={`/contact?route=${encodeURIComponent(route.label)}`}
                     className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31]"
                   >
-                    {route.cta} <span aria-hidden="true">↗</span>
+                    {route.cta}
                   </Link>
                 </div>
                 <div className="lg:border-l lg:border-line lg:pl-12">
@@ -120,7 +120,7 @@ export default function RoutesPage() {
                 </p>
               </div>
               <Link href="/contact" className="inline-flex items-center justify-center gap-2 self-start rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]">
-                Book a consultation <span aria-hidden="true">↗</span>
+                Book a consultation
               </Link>
             </div>
           </div>
