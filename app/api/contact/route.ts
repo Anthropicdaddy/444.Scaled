@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { notifyTelegram } from "../../lib/notify-telegram";
 
 type ContactPayload = {
@@ -56,19 +57,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Please add a bit more detail to your message." }, { status: 400 });
   }
 
-  const to = process.env.CONTACT_TO_EMAIL || "hello@444scaled.com";
-  const from = process.env.CONTACT_FROM_EMAIL || "444.Scaled <onboarding@resend.dev>";
-  const apiKey = process.env.RESEND_API_KEY;
+  // Gmail SMTP configuration
+  const smtpUser = process.env.GMAIL_USER;
+  const smtpPass = process.env.GMAIL_APP_PASSWORD;
 
-  if (!apiKey) {
-    console.error("Missing RESEND_API_KEY for contact form submission.");
+  if (!smtpUser || !smtpPass) {
+    console.error("Missing GMAIL_USER or GMAIL_APP_PASSWORD for contact form submission.");
     return NextResponse.json(
-      { ok: false, error: "This form isn’t configured yet. Please email hello@444scaled.com directly." },
+      { ok: false, error: "This form isn't configured yet. Please email hello@444scaled.com directly." },
       { status: 500 }
     );
   }
 
-  const subject = `444.Scaled enquiry — ${name} (${route.split("—")[0].trim()})`;
+  const transporter = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  const to = process.env.CONTACT_TO_EMAIL || "hello@444scaled.com";
+  const from = `"444.Scaled" <${smtpUser}>`;
+
+  const subject = `444.Scaled enquiry — ${name}`;
+
   const text = [
     "New 444.Scaled website enquiry",
     "",
@@ -95,27 +110,19 @@ export async function POST(request: Request) {
     </div>
   `;
 
-  const resendResponse = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
+  try {
+    await transporter.sendMail({
       from,
-      to: [to],
-      reply_to: email,
+      to,
+      replyTo: email,
       subject,
       text,
       html,
-    }),
-  });
-
-  if (!resendResponse.ok) {
-    const errText = await resendResponse.text().catch(() => "");
-    console.error("Resend error:", resendResponse.status, errText);
+    });
+  } catch (error) {
+    console.error("SMTP error:", error);
     return NextResponse.json(
-      { ok: false, error: "We couldn’t send your message right now. Please email hello@444scaled.com directly." },
+      { ok: false, error: "We couldn't send your message right now. Please email hello@444scaled.com directly." },
       { status: 502 }
     );
   }

@@ -11,10 +11,11 @@ export const metadata: Metadata = {
 
 export default function QuizPage() {
   return (
-    <div className="min-h-full bg-paper text-ink">
+    <div className="min-h-screen bg-paper text-ink">
       <SiteHeader />
-      <main className="px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
+      <main className="flex flex-col min-w-0 px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
         <Quiz />
+        <div className="mt-auto" />
       </main>
       <SiteFooter />
     </div>
