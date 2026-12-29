@@ -3,6 +3,7 @@ import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
 import { ContactForm } from "./components/contact-form";
 import { RoutePicker } from "./components/route-picker";
+import { HeroCircles } from "./components/hero-circles";
 
 const marqueeItems = [
   "Growth Strategy",
@@ -38,12 +39,13 @@ export default function Home() {
         {/* HERO */}
         <section className="relative overflow-hidden px-5 pb-18 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:pt-28">
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute right-[-6rem] top-10 h-72 w-72 rounded-full border border-coral/15" />
-            <div className="absolute right-10 top-24 h-72 w-72 rounded-full border border-line" />
             <div className="absolute bottom-0 left-[6%] h-44 w-44 rounded-full bg-teal/[0.05] blur-3xl" />
           </div>
+          <div className="pointer-events-auto absolute inset-0 z-0">
+            <HeroCircles />
+          </div>
 
-          <div className="relative mx-auto max-w-[1240px]">
+          <div className="relative z-10 mx-auto max-w-[1240px]">
             <div className="max-w-[980px]">
               <p className="mb-7 inline-flex items-center gap-2.5 font-display text-[12px] font-700 uppercase tracking-[0.2em] text-coral sm:text-[13px]">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
