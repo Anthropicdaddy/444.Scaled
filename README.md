@@ -5,7 +5,7 @@ Marketing and operations site for 444.Scaled — built with Next.js (App Router)
 ## Pages
 
 - `/` — Home
-- `/quiz` — 2-minute get-to-know-you quiz (tailored lead-acquisition direction)
+- `/quiz` — 2-minute get-to-know-you quiz for businesses already running ads (KSh ad spend, tailored direction to maximise it)
 - `/services` — Services
 - `/routes` — Ways to work together
 - `/about` — About

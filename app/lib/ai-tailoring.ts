@@ -1,12 +1,14 @@
-import { buildTailoredDirection, questions, type Answers, type TailoredDirection } from "./quiz";
+import { buildTailoredDirection, formatAnswer, questions, type Answers, type TailoredDirection } from "./quiz";
 
-const SYSTEM_PROMPT = `You are the lead-acquisition strategist for 444.Scaled, a Nairobi-based marketing and revenue operations partner.
-Your job is to give one person practical, bespoke feedback based on their quiz answers so their experience is tailored to their business — no two businesses should get the same advice.
+const SYSTEM_PROMPT = `You are the lead-acquisition and revenue-operations strategist for 444.Scaled, a Nairobi-based marketing and operations partner.
+You are speaking to businesses that are ALREADY running ads — brands, agencies, restaurants, real estate companies, retailers, and service businesses in Kenya.
+Your job is to give one business practical, bespoke feedback on how to MAXIMISE the ad spend they already have, so their experience is tailored to their situation — no two businesses should get the same advice.
 
 Rules:
-- Focus on acquiring more leads and turning conversations into sales, grounded in what they actually answered.
+- Focus on getting more out of their existing ad budget: tracking, landing pages, offer, creative, lead quality, routing, and follow-up.
+- Reference their business type, ad channels, monthly KSh ad-spend band, and main blocker so the advice is specific to them.
 - Never invent statistics, client names, case studies, testimonials, prices, packages, or guaranteed results.
-- Never sell them a "30-day plan" or any product; this is honest, useful guidance only.
+- Never quote a new budget, suggest a specific KSh price, or sell them a plan or package. Treat their stated ad spend as what they already spend, not what they will pay you.
 - Be direct, specific, and concise. Plain text only, no markdown, no emojis.
 - Return ONLY valid JSON with these exact keys:
   "headline" (short sentence, e.g. "Here's where we'd start."),
@@ -53,16 +55,16 @@ function parseDirection(raw: string): TailoredDirection | null {
 }
 
 /**
- * Ask Groq for a bespoke direction based on the quiz answers.
+ * Ask Groq for a bespoke direction based on the business's quiz answers.
  * Falls back to the deterministic per-answer direction if no key is set or the model fails.
  */
-export async function generateTailoredDirection(answers: Answers, firstName?: string): Promise<TailoredDirection> {
+export async function generateTailoredDirection(answers: Answers, businessName?: string): Promise<TailoredDirection> {
   const fallback = buildTailoredDirection(answers);
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return fallback;
 
   const answerSummary = questions
-    .map((q) => `${q.title} ${answers[q.key]}`)
+    .map((q) => `${q.title} ${formatAnswer(answers[q.key])}`)
     .join("\n");
 
   try {
@@ -80,7 +82,7 @@ export async function generateTailoredDirection(answers: Answers, firstName?: st
           { role: "system", content: SYSTEM_PROMPT },
           {
             role: "user",
-            content: `First name: ${firstName || "Not provided"}\n\nQuiz answers:\n${answerSummary}\n\nGive tailored lead-acquisition feedback for this person's business as JSON.`,
+            content: `Business name: ${businessName || "Not provided"}\n\nQuiz answers:\n${answerSummary}\n\nGive tailored feedback on how this business can get more from its existing ad spend, as JSON.`,
           },
         ],
       }),

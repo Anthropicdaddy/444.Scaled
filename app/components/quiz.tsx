@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { buildTailoredDirection, questions, type Answers, type Question, type TailoredDirection } from "../lib/quiz";
+import {
+  buildTailoredDirection,
+  formatAnswer,
+  questions,
+  type Answers,
+  type Question,
+  type TailoredDirection,
+} from "../lib/quiz";
 
 type Phase = "intro" | "questions" | "done";
 
@@ -12,6 +19,7 @@ export function Quiz() {
   const [phase, setPhase] = useState<Phase>("intro");
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<Answers>>({});
+  const [businessName, setBusinessName] = useState("");
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -27,6 +35,24 @@ export function Quiz() {
   const progress = ((step + 1) / steps.length) * 100;
 
   function choose(q: Question, value: string) {
+    if (q.multi) {
+      setAnswers((prev) => {
+        const current = Array.isArray(prev[q.key]) ? (prev[q.key] as string[]) : [];
+        const exclusive = "Someone else runs them / not sure";
+        let next: string[];
+        if (value === exclusive) {
+          next = current.includes(value) ? [] : [value];
+        } else {
+          const withoutExclusive = current.filter((item) => item !== exclusive);
+          next = withoutExclusive.includes(value)
+            ? withoutExclusive.filter((item) => item !== value)
+            : [...withoutExclusive, value];
+        }
+        return { ...prev, [q.key]: next };
+      });
+      return;
+    }
+
     if (advancing.current) return;
     advancing.current = true;
     setAnswers((prev) => ({ ...prev, [q.key]: value }));
@@ -67,6 +93,7 @@ export function Quiz() {
         body: JSON.stringify({
           answers,
           firstName: firstName.trim(),
+          businessName: businessName.trim(),
           email: email.trim(),
           phone: phone.trim(),
           consent,
@@ -101,8 +128,8 @@ export function Quiz() {
         <h1 className="font-display text-[clamp(2.6rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
           Take the 2-Minute Quiz
         </h1>
-        <p className="mt-6 max-w-[620px] text-[18px] leading-[1.75] text-muted sm:text-[20px]">
-          So we can serve you better — and tailor how we help your business acquire more leads.
+        <p className="mt-6 max-w-[640px] text-[18px] leading-[1.75] text-muted sm:text-[20px]">
+          We work with businesses already running ads. Tell us what you&apos;re spending and what&apos;s getting in the way, and we&apos;ll tailor how to get more from it.
         </p>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-9">
@@ -111,9 +138,9 @@ export function Quiz() {
           </p>
           <ol className="mt-6 grid gap-5">
             {[
-              "Tell us what you sell right now.",
-              "Tell us what's getting in your way.",
-              "Get a tailored approach to acquiring more leads, based on your answers.",
+              "Tell us about your business.",
+              "Tell us how your ads are doing.",
+              "Get tailored feedback on how to maximise your ad spend.",
             ].map((text, index) => (
               <li key={text} className="flex items-start gap-4">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line font-display text-[13px] font-700 text-ink">
@@ -151,7 +178,8 @@ export function Quiz() {
           {result.headline}
         </h1>
         <p className="mt-6 max-w-[640px] text-[17px] leading-[1.75] text-muted">
-          We&apos;ve sent your answers to 444.Scaled. We&apos;ll use them to tailor the experience for your business and get in touch at{" "}
+          We&apos;ve sent your answers to 444.Scaled. We&apos;ll use them to tailor the experience for{" "}
+          <span className="text-ink">{businessName.trim() || "your business"}</span> and get in touch at{" "}
           <span className="text-ink">{email.trim()}</span>.
         </p>
 
@@ -173,12 +201,12 @@ export function Quiz() {
           )}
 
           <dl className="mt-7 grid gap-5 border-t border-line pt-6 sm:grid-cols-2">
-            <SummaryItem label="What you sell" value={answers.sell || ""} />
-            <SummaryItem label="Sales conversations / week" value={answers.conversations || ""} />
-            <SummaryItem label="What's in the way" value={answers.blockers || ""} />
-            <SummaryItem label="Hours you can put in" value={answers.hours || ""} />
-            <SummaryItem label="Who you want to sell to" value={answers.target || ""} />
-            <SummaryItem label="Budget context" value={answers.budget || ""} />
+            <SummaryItem label="Business" value={answers.businessType || ""} />
+            <SummaryItem label="Monthly ad spend" value={formatAnswer(answers.adSpend || "")} />
+            <SummaryItem label="Running ads on" value={formatAnswer(answers.channels || [])} />
+            <SummaryItem label="What's in the way" value={answers.blocker || ""} />
+            <SummaryItem label="After an enquiry" value={answers.followUp || ""} />
+            <SummaryItem label="Main goal" value={answers.goal || ""} />
           </dl>
         </div>
 
@@ -240,7 +268,9 @@ export function Quiz() {
 
           <div className="mt-9 grid gap-3">
             {question.options.map((option) => {
-              const selected = answers[question.key] === option.value;
+              const selected = Array.isArray(answers[question.key])
+                ? (answers[question.key] as string[]).includes(option.value)
+                : answers[question.key] === option.value;
               return (
                 <button
                   key={option.letter}
@@ -265,6 +295,17 @@ export function Quiz() {
               );
             })}
           </div>
+
+          {question.multi && (
+            <button
+              type="button"
+              disabled={!Array.isArray(answers[question.key]) || (answers[question.key] as string[]).length === 0}
+              onClick={() => setStep((s) => s + 1)}
+              className="mt-7 inline-flex items-center justify-center rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+            >
+              Continue
+            </button>
+          )}
         </div>
       ) : (
         <div className="mt-12">
@@ -280,6 +321,18 @@ export function Quiz() {
             </div>
 
             <div className="grid gap-5">
+              <QuizField label="Business name" htmlFor="quiz-business">
+                <input
+                  id="quiz-business"
+                  type="text"
+                  autoComplete="organization"
+                  placeholder="Your business name"
+                  value={businessName}
+                  onChange={(e) => setBusinessName(e.target.value)}
+                  className={inputClass(false)}
+                />
+              </QuizField>
+
               <QuizField label="First name" htmlFor="quiz-first-name" error={errors.firstName}>
                 <input
                   id="quiz-first-name"
@@ -299,7 +352,7 @@ export function Quiz() {
                   id="quiz-email"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@email.com"
+                  placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className={inputClass(!!errors.email)}
@@ -308,12 +361,12 @@ export function Quiz() {
                 />
               </QuizField>
 
-              <QuizField label="Phone number" htmlFor="quiz-phone">
+              <QuizField label="Phone / WhatsApp" htmlFor="quiz-phone">
                 <input
                   id="quiz-phone"
                   type="tel"
                   autoComplete="tel"
-                  placeholder="(312) 555-0100"
+                  placeholder="+254 7XX XXX XXX"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className={inputClass(false)}
@@ -331,7 +384,7 @@ export function Quiz() {
                   />
                   <span>
                     Check this box so 444.Scaled can contact me at the email or phone number I entered about my answers
-                    and a tailored approach to acquiring more leads. Check this box to continue.
+                    and how to get more from my ad spend. Check this box to continue.
                   </span>
                 </label>
                 {errors.consent && <p id="quiz-consent-error" className="text-[12px] text-coral">{errors.consent}</p>}

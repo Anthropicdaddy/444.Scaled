@@ -6,7 +6,7 @@ import { Quiz } from "../components/quiz";
 export const metadata: Metadata = {
   title: "Take the 2-Minute Quiz — 444.Scaled",
   description:
-    "Get to know 444.Scaled better. Answer a few questions so we can tailor a lead-generation approach for your business.",
+    "Already running ads? Tell us about your business and what's holding you back, and get tailored feedback on how to maximise your ad spend.",
 };
 
 export default function QuizPage() {

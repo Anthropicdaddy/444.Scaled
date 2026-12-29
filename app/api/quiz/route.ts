@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { generateTailoredDirection } from "../../lib/ai-tailoring";
-import { isValidAnswers, questions } from "../../lib/quiz";
+import { formatAnswer, isValidAnswers, questions, type Answers } from "../../lib/quiz";
 import { notifyTelegram } from "../../lib/notify-telegram";
 
 type QuizPayload = {
   answers?: unknown;
   firstName?: string;
+  businessName?: string;
   email?: string;
   phone?: string;
   consent?: boolean;
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
   }
 
   const firstName = clean(body.firstName, 100);
+  const businessName = clean(body.businessName, 150);
   const email = clean(body.email, 200);
   const phone = clean(body.phone, 40);
 
@@ -71,16 +73,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const answers = body.answers;
-  const direction = await generateTailoredDirection(answers, firstName);
-  const rows = questions.map((q) => `${q.title}: ${answers[q.key]}`);
-  const subject = `444.Scaled quiz — ${firstName} (${answers.sell})`;
+  const answers: Answers = body.answers;
+  const direction = await generateTailoredDirection(answers, businessName);
+  const rows = questions.map((q) => `${q.title}: ${formatAnswer(answers[q.key])}`);
+  const subject = `444.Scaled quiz — ${businessName || firstName} (${answers.adSpend})`;
   const text = [
     "New 444.Scaled 2-minute quiz submission",
     "",
     `First name: ${firstName}`,
+    `Business: ${businessName || "Not provided"}`,
     `Email: ${email}`,
-    `Phone: ${phone || "Not provided"}`,
+    `Phone / WhatsApp: ${phone || "Not provided"}`,
     "",
     ...rows,
     "",
@@ -94,16 +97,17 @@ export async function POST(request: Request) {
     <div style="font-family:Inter,Arial,sans-serif;color:#0E0F14;line-height:1.6;max-width:640px">
       <h2 style="margin:0 0 16px;font-size:20px;">New 444.Scaled 2-minute quiz submission</h2>
       <table style="border-collapse:collapse;width:100%;margin-bottom:20px">
-        <tr><td style="padding:8px 0;color:#5d5e63;width:140px;vertical-align:top;">First name</td><td style="padding:8px 0;font-weight:600;">${escapeHtml(firstName)}</td></tr>
+        <tr><td style="padding:8px 0;color:#5d5e63;width:150px;vertical-align:top;">First name</td><td style="padding:8px 0;font-weight:600;">${escapeHtml(firstName)}</td></tr>
+        <tr><td style="padding:8px 0;color:#5d5e63;vertical-align:top;">Business</td><td style="padding:8px 0;">${escapeHtml(businessName || "Not provided")}</td></tr>
         <tr><td style="padding:8px 0;color:#5d5e63;vertical-align:top;">Email</td><td style="padding:8px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-        <tr><td style="padding:8px 0;color:#5d5e63;vertical-align:top;">Phone</td><td style="padding:8px 0;">${escapeHtml(phone || "Not provided")}</td></tr>
+        <tr><td style="padding:8px 0;color:#5d5e63;vertical-align:top;">Phone / WhatsApp</td><td style="padding:8px 0;">${escapeHtml(phone || "Not provided")}</td></tr>
       </table>
       <div style="padding:16px 18px;background:#F0EFEA;border-radius:12px;">
         <div style="font-size:12px;color:#5d5e63;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;">Quiz answers</div>
         ${questions
           .map(
             (q) =>
-              `<p style="margin:0 0 10px;"><strong>${escapeHtml(q.title)}</strong><br />${escapeHtml(answers[q.key])}</p>`
+              `<p style="margin:0 0 10px;"><strong>${escapeHtml(q.title)}</strong><br />${escapeHtml(formatAnswer(answers[q.key]))}</p>`
           )
           .join("")}
       </div>
@@ -141,11 +145,11 @@ export async function POST(request: Request) {
     );
   }
 
-  // Immediate tailored feedback to the person who completed the quiz.
+  // Immediate tailored feedback to the business that completed the quiz.
   const feedbackText = [
     `Hi ${firstName},`,
     "",
-    "Thanks for taking the 2-minute quiz. Here's where we'd start for your business:",
+    `Thanks for telling us about ${businessName || "your business"}. Here's where we'd start to get more from the ad spend you already have:`,
     "",
     direction.focusTitle,
     direction.focusBody,
@@ -170,7 +174,7 @@ export async function POST(request: Request) {
         reply_to: to,
         subject: "Your tailored direction from 444.Scaled",
         text: feedbackText,
-        html: `<div style="font-family:Inter,Arial,sans-serif;color:#0E0F14;line-height:1.7;max-width:640px"><p>Hi ${escapeHtml(firstName)},</p><p>Thanks for taking the 2-minute quiz. Here's where we'd start for your business:</p><h2 style="font-size:20px;margin:20px 0 8px;">${escapeHtml(direction.focusTitle)}</h2><p>${escapeHtml(direction.focusBody)}</p><ul>${direction.actions.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul><p>We'll be in touch to tailor this to your business. You can also reach us on WhatsApp at 0185929390 or email hello@444scaled.com.</p><p>444.Scaled — We close. You cash in.</p></div>`,
+        html: `<div style="font-family:Inter,Arial,sans-serif;color:#0E0F14;line-height:1.7;max-width:640px"><p>Hi ${escapeHtml(firstName)},</p><p>Thanks for telling us about ${escapeHtml(businessName || "your business")}. Here's where we'd start to get more from the ad spend you already have:</p><h2 style="font-size:20px;margin:20px 0 8px;">${escapeHtml(direction.focusTitle)}</h2><p>${escapeHtml(direction.focusBody)}</p><ul>${direction.actions.map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul><p>We'll be in touch to tailor this to your business. You can also reach us on WhatsApp at 0185929390 or email hello@444scaled.com.</p><p>444.Scaled — We close. You cash in.</p></div>`,
       }),
     });
     if (!feedbackResponse.ok) {
@@ -181,7 +185,7 @@ export async function POST(request: Request) {
   }
 
   await notifyTelegram(
-    `New 444.Scaled quiz submission\nName: ${firstName}\nEmail: ${email}\nPhone: ${phone || "—"}\nSells: ${answers.sell}\nBlocker: ${answers.blockers}\nConversations/wk: ${answers.conversations}\nHours/wk: ${answers.hours}\nBudget: ${answers.budget}\nDirection: ${direction.focusTitle}`
+    `New 444.Scaled quiz submission\nName: ${firstName}\nBusiness: ${businessName || "—"}\nEmail: ${email}\nPhone: ${phone || "—"}\nType: ${answers.businessType}\nChannels: ${formatAnswer(answers.channels)}\nMonthly ad spend: ${answers.adSpend}\nBlocker: ${answers.blocker}\nGoal: ${answers.goal}\nDirection: ${direction.focusTitle}`
   );
 
   return NextResponse.json({ ok: true, direction });
