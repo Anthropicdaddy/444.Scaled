@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
@@ -26,7 +27,8 @@ async function ContactFormSlot({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  return <ContactForm initialRoute={normalizeRoute(params.route)} />;
+  const name = Array.isArray(params.name) ? params.name[0] : params.name;
+  return <ContactForm initialRoute={normalizeRoute(params.route)} initialName={name?.slice(0, 100) || ""} />;
 }
 
 export default function ContactPage({
@@ -53,7 +55,7 @@ export default function ContactPage({
 
               <div className="mt-10 space-y-6">
                 <ContactDetail label="Email" value="hello@444scaled.com" href="mailto:hello@444scaled.com" />
-                <ContactDetail label="Phone" value="[MY NUMBER]" href="tel:+254700000000" note="Replace with your number" />
+                <ContactDetail label="WhatsApp" value="0185929390" href="https://wa.me/254185929390" note="Message us directly" />
                 <ContactDetail label="Location" value="Nairobi, Kenya · Worldwide" />
               </div>
 
@@ -64,6 +66,12 @@ export default function ContactPage({
                   <li className="flex items-start gap-3"><span>Where growth is stuck</span></li>
                   <li className="flex items-start gap-3"><span>The route that feels closest</span></li>
                 </ul>
+                <p className="mt-5 border-t border-line pt-5 text-[14px] leading-[1.7] text-muted">
+                  Rather answer a few quick questions first?{" "}
+                  <Link href="/quiz" className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40">
+                    Take the 2-minute quiz
+                  </Link>
+                </p>
               </div>
             </div>
 
@@ -81,11 +89,17 @@ export default function ContactPage({
 }
 
 function ContactDetail({ label, value, href, note }: { label: string; value: string; href?: string; note?: string }) {
+  const external = !!href?.startsWith("http");
   return (
     <div>
       <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">{label}</p>
       {href ? (
-        <a href={href} className="mt-1.5 inline-block text-[16px] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40">
+        <a
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          className="mt-1.5 inline-block text-[16px] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40"
+        >
           {value}
         </a>
       ) : (

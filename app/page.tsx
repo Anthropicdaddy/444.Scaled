@@ -47,10 +47,6 @@ export default function Home() {
 
           <div className="relative z-10 mx-auto max-w-[1240px]">
             <div className="max-w-[980px]">
-              <p className="mb-7 inline-flex items-center gap-2.5 font-display text-[12px] font-700 uppercase tracking-[0.2em] text-coral sm:text-[13px]">
-                444.SCALED · NAIROBI
-              </p>
-
               <h1 className="max-w-[960px] font-display text-[clamp(2.8rem,8.2vw,6rem)] font-800 leading-[0.92] tracking-[-0.055em] text-ink text-balance">
                 Make your business <span className="text-coral">great again</span>.
               </h1>
@@ -61,7 +57,7 @@ export default function Home() {
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Link
-                  href="/contact"
+                  href="/quiz"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] sm:w-auto"
                 >
                   Start Making Money
@@ -271,7 +267,7 @@ export default function Home() {
 
               <div className="mt-10 space-y-5">
                 <ContactDetail label="Email" value="hello@444scaled.com" href="mailto:hello@444scaled.com" />
-                <ContactDetail label="Phone" value="[MY NUMBER]" href="tel:+254700000000" />
+                <ContactDetail label="WhatsApp" value="0185929390" href="https://wa.me/254185929390" external />
                 <ContactDetail label="Location" value="Nairobi, Kenya · Worldwide" />
               </div>
             </div>
@@ -303,12 +299,17 @@ function Outcome({ text }: { text: string }) {
   );
 }
 
-function ContactDetail({ label, value, href }: { label: string; value: string; href?: string }) {
+function ContactDetail({ label, value, href, external }: { label: string; value: string; href?: string; external?: boolean }) {
   return (
     <div>
       <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">{label}</p>
       {href ? (
-        <a href={href} className="mt-1.5 inline-block text-[16px] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40">
+        <a
+          href={href}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          className="mt-1.5 inline-block text-[16px] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40"
+        >
           {value}
         </a>
       ) : (

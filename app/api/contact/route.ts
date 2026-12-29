@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { notifyTelegram } from "../../lib/notify-telegram";
 
 type ContactPayload = {
   name?: string;
@@ -118,6 +119,8 @@ export async function POST(request: Request) {
       { status: 502 }
     );
   }
+
+  await notifyTelegram(`New 444.Scaled enquiry\nName: ${name}\nEmail: ${email}\nRoute: ${route}\nMessage: ${message.slice(0, 500)}`);
 
   return NextResponse.json({ ok: true });
 }

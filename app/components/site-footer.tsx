@@ -13,6 +13,7 @@ const companyLinks = [
   { href: "/routes", label: "Routes" },
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
+  { href: "/quiz", label: "2-Minute Quiz" },
   { href: "/contact", label: "Contact" },
 ];
 

@@ -12,7 +12,7 @@ const routeOptions = [
   { value: "Not sure yet", label: "Not sure yet" },
 ];
 
-export function ContactForm({ initialRoute = "" }: { initialRoute?: string }) {
+export function ContactForm({ initialRoute = "", initialName = "" }: { initialRoute?: string; initialName?: string }) {
   const [state, setState] = useState<FormState>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverMessage, setServerMessage] = useState("");
@@ -74,7 +74,7 @@ export function ContactForm({ initialRoute = "" }: { initialRoute?: string }) {
         </div>
 
         <Field label="Name" htmlFor="name" error={errors.name}>
-          <input id="name" name="name" type="text" autoComplete="name" placeholder="Your name" className={inputClass(!!errors.name)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} required />
+          <input id="name" name="name" type="text" autoComplete="name" defaultValue={initialName} placeholder="Your name" className={inputClass(!!errors.name)} aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} required />
         </Field>
 
         <Field label="Email" htmlFor="email" error={errors.email}>
