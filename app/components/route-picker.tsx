@@ -75,7 +75,6 @@ export function RoutePicker() {
         <ul className="mt-8 grid gap-3 sm:grid-cols-3">
           {current.points.map((point) => (
             <li key={point} className="flex items-start gap-3 text-[14px] leading-[1.7] text-[#d8d8d3]">
-              <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-coral" aria-hidden="true" />
               <span>{point}</span>
             </li>
           ))}

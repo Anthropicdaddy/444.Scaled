@@ -26,7 +26,6 @@ export function SiteFooter() {
               href="/"
               className="inline-flex items-center gap-2 font-display text-[1.2rem] font-700 tracking-[-0.04em] text-paper"
             >
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-coral" aria-hidden="true" />
               444.Scaled
             </Link>
             <p className="mt-5 max-w-[340px] text-[15px] leading-[1.75] text-[#b8b8b3]">

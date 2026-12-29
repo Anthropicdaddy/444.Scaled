@@ -48,7 +48,6 @@ export default function Home() {
           <div className="relative z-10 mx-auto max-w-[1240px]">
             <div className="max-w-[980px]">
               <p className="mb-7 inline-flex items-center gap-2.5 font-display text-[12px] font-700 uppercase tracking-[0.2em] text-coral sm:text-[13px]">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 444.SCALED · NAIROBI
               </p>
 
@@ -108,7 +107,6 @@ export default function Home() {
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-[720px]">
                 <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                   What we do
                 </p>
                 <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
@@ -147,7 +145,6 @@ export default function Home() {
           <div className="mx-auto max-w-[1240px]">
             <div className="max-w-[760px]">
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 Pick your route
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-paper text-balance">
@@ -170,7 +167,6 @@ export default function Home() {
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-[720px]">
                 <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                   Selected work
                 </p>
                 <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
@@ -232,7 +228,6 @@ export default function Home() {
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 About
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
@@ -256,7 +251,6 @@ export default function Home() {
               <ul className="mt-6 space-y-4">
                 {checklist.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.7] text-ink">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -270,7 +264,6 @@ export default function Home() {
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 Contact
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
@@ -309,7 +302,6 @@ function MiniProof({ label, value }: { label: string; value: string }) {
 function Outcome({ text }: { text: string }) {
   return (
     <li className="flex items-start gap-3 text-[15px] leading-[1.75] text-ink">
-      <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
       <span>{text}</span>
     </li>
   );

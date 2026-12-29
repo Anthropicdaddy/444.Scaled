@@ -73,7 +73,6 @@ export default function NKMLegalCaseStudy() {
           <div className="mx-auto grid max-w-[1240px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 The challenge
               </p>
               <h2 className="font-display text-[clamp(1.9rem,4.5vw,3.2rem)] font-800 leading-[1] tracking-[-0.04em] text-ink">
@@ -98,7 +97,6 @@ export default function NKMLegalCaseStudy() {
               <ul className="mt-6 space-y-4">
                 {delivered.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.75] text-ink">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

@@ -38,7 +38,6 @@ export default function AboutPage() {
         <section className="px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
           <div className="mx-auto max-w-[1240px]">
             <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
               About
             </p>
             <h1 className="max-w-[900px] font-display text-[clamp(2.4rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
@@ -71,7 +70,6 @@ export default function AboutPage() {
               <ul className="mt-6 space-y-4">
                 {checklist.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[16px] leading-[1.7] text-ink">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -84,7 +82,6 @@ export default function AboutPage() {
           <div className="mx-auto max-w-[1240px]">
             <div className="max-w-[680px]">
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 How we think
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">

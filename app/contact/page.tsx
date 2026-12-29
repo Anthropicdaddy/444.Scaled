@@ -42,7 +42,6 @@ export default function ContactPage({
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 Contact
               </p>
               <h1 className="max-w-[760px] font-display text-[clamp(2.4rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
@@ -61,9 +60,9 @@ export default function ContactPage({
               <div className="mt-12 rounded-2xl border border-line bg-mist p-6">
                 <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-muted">Good to include</p>
                 <ul className="mt-4 space-y-3 text-[15px] leading-[1.7] text-ink">
-                  <li className="flex items-start gap-3"><span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" /><span>What you’re selling</span></li>
-                  <li className="flex items-start gap-3"><span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" /><span>Where growth is stuck</span></li>
-                  <li className="flex items-start gap-3"><span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" /><span>The route that feels closest</span></li>
+                  <li className="flex items-start gap-3"><span>What you’re selling</span></li>
+                  <li className="flex items-start gap-3"><span>Where growth is stuck</span></li>
+                  <li className="flex items-start gap-3"><span>The route that feels closest</span></li>
                 </ul>
               </div>
             </div>

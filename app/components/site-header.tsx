@@ -24,7 +24,6 @@ export function SiteHeader() {
           aria-label="444.Scaled home"
           onClick={() => setOpen(false)}
         >
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-coral" aria-hidden="true" />
           444.Scaled
         </Link>
 

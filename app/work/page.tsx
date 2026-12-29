@@ -16,7 +16,6 @@ export default function WorkPage() {
         <section className="px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
           <div className="mx-auto max-w-[1240px]">
             <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
               Work
             </p>
             <h1 className="max-w-[900px] font-display text-[clamp(2.4rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
