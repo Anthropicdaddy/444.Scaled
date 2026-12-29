@@ -4,10 +4,12 @@ Marketing and operations site for 444.Scaled — built with Next.js (App Router)
 
 ## Pages
 
-- `/` — Home (hero, services overview, routes, about teaser, contact form)
-- `/services` — Service details
+- `/` — Home
+- `/services` — Services
 - `/routes` — Ways to work together
-- `/about` — About 444.Scaled
+- `/about` — About
+- `/work` — Selected work
+- `/work/nkm-legal` — NKM Advocates case study
 - `/contact` — Consultation form
 
 ## Local development

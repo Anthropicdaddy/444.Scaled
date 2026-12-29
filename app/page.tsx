@@ -47,15 +47,15 @@ export default function Home() {
             <div className="max-w-[980px]">
               <p className="mb-7 inline-flex items-center gap-2.5 font-display text-[12px] font-700 uppercase tracking-[0.2em] text-coral sm:text-[13px]">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
-                Think it. Make it visible.
+                444.SCALED · NAIROBI
               </p>
 
               <h1 className="max-w-[960px] font-display text-[clamp(2.8rem,8.2vw,6rem)] font-800 leading-[0.92] tracking-[-0.055em] text-ink text-balance">
-                Make growth work <span className="text-coral">beyond</span> the campaign.
+                Make your business <span className="text-coral">great again</span>.
               </h1>
 
               <p className="mt-8 max-w-[640px] text-[18px] leading-[1.75] text-muted sm:text-[20px]">
-                Campaigns, creative and the systems that turn enquiries into sales. One accountable partner.
+                We close. You cash in.
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -63,8 +63,8 @@ export default function Home() {
                   href="/contact"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] sm:w-auto"
                 >
-                  Book a consultation
-                  <span aria-hidden="true">↗</span>
+                  Start Making Money
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/routes"
@@ -110,7 +110,7 @@ export default function Home() {
                   What we do
                 </p>
                 <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
-                  Marketing and operations, <span className="text-coral">connected.</span>
+                  Everything it takes <span className="text-coral">to close.</span>
                 </h2>
                 <p className="mt-6 max-w-[600px] text-[17px] leading-[1.75] text-muted">
                   The work that brings people in, tied to the system that closes them.
@@ -149,7 +149,7 @@ export default function Home() {
                 Pick your route
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-paper text-balance">
-                Three ways to work with us.
+                Pick your comeback.
               </h2>
               <p className="mt-6 max-w-[600px] text-[17px] leading-[1.75] text-[#b8b8b3]">
                 Different starting points. Same standard.
@@ -172,7 +172,7 @@ export default function Home() {
                   Selected work
                 </p>
                 <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
-                  Real work. <span className="text-coral">Real systems.</span>
+                  Built <span className="text-coral">to close.</span>
                 </h2>
               </div>
               <Link href="/work" className="inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-coral">
@@ -234,9 +234,9 @@ export default function Home() {
                 About
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
-                Creative first,
+                Great again starts
                 <br />
-                systems always.
+                with follow-up.
               </h2>
               <p className="mt-7 max-w-[540px] text-[17px] leading-[1.8] text-muted">
                 Good marketing dies in messy follow-up. We connect the work that gets attention to the system that closes the sale.
@@ -272,7 +272,7 @@ export default function Home() {
                 Contact
               </p>
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
-                Book a consultation.
+                Ready to be great again?
               </h2>
               <p className="mt-6 max-w-[460px] text-[17px] leading-[1.8] text-muted">
                 Tell us what you’re trying to grow. We’ll come back with a clear next step.

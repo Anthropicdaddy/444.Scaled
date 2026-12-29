@@ -30,7 +30,7 @@ export function SiteFooter() {
               444.Scaled
             </Link>
             <p className="mt-5 max-w-[340px] text-[15px] leading-[1.75] text-[#b8b8b3]">
-              Campaigns, creative and the systems behind the sale.
+              We close. You cash in.
             </p>
             <a
               href="mailto:hello@444scaled.com"
