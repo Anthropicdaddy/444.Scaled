@@ -5,7 +5,8 @@ export type QuestionKey =
   | "blocker"
   | "followUp"
   | "goal"
-  | "runningFor";
+  | "runningFor"
+  | "website";
 
 export type Answers = {
   businessType: string;
@@ -15,6 +16,7 @@ export type Answers = {
   followUp: string;
   goal: string;
   runningFor: string;
+  website: "yes-satisfied" | "yes-improve" | "no-want-built" | "no-not-sure";
 };
 
 export type Question = {
@@ -116,6 +118,18 @@ export const questions: Question[] = [
       { letter: "C", value: "Over a year" },
     ],
   },
+  {
+    key: "website",
+    eyebrow: "Your site",
+    title: "Do you have a website?",
+    note: "If yes, are you happy with it, or would you like it improved?",
+    options: [
+      { letter: "A", value: "Yes, and I'm satisfied with it" },
+      { letter: "B", value: "Yes, but I'd like it improved" },
+      { letter: "C", value: "No, but I'd like one built" },
+      { letter: "D", value: "No, and I'm not sure" },
+    ],
+  },
 ];
 
 export function formatAnswer(value: string | string[]): string {
@@ -134,6 +148,10 @@ export function isValidAnswers(value: unknown): value is Answers {
         answer.length > 0 &&
         answer.every((item) => typeof item === "string" && allowed.includes(item))
       );
+    }
+    // For website question, value must be one of the letter options
+    if (q.key === "website") {
+      return typeof answer === "string" && allowed.includes(answer);
     }
     return typeof answer === "string" && allowed.includes(answer);
   });
@@ -201,6 +219,13 @@ export function buildTailoredDirection(answers: Answers): TailoredDirection {
   if (answers.adSpend !== "Not sure") {
     actions.push(`Treat your ${answers.adSpend.toLowerCase()} monthly ad budget as the baseline to maximise, not a starting price.`);
   }
+
+  // Website-aware actions
+  if (answers.website === "no-want-built" || answers.website === "no-not-sure") {
+    actions.push("Consider building a dedicated site so your ad traffic has a home and can be captured consistently.");
+  } else if (answers.website === "yes-improve") {
+    actions.push("Audit the current website experience — fast mobile load, clear offer, and an obvious next step for ad visitors.");
+  } // if "yes-satisfied", no website-specific action needed
 
   return {
     headline: "Here's where we'd start.",

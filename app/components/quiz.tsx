@@ -207,6 +207,7 @@ export function Quiz() {
             <SummaryItem label="What's in the way" value={answers.blocker || ""} />
             <SummaryItem label="After an enquiry" value={answers.followUp || ""} />
             <SummaryItem label="Main goal" value={answers.goal || ""} />
+            <SummaryItem label="Website" value={answers.website || ""} />
           </dl>
         </div>
 
