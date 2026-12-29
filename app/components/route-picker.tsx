@@ -10,7 +10,7 @@ const routes = [
     title: "Growth + Revenue Operations",
     description:
       "You're getting attention. We help you track what matters most.",
-    points: ["Campaigns that bring the right leads", "CRM and routing", "Reporting on what converts"],
+    points: ["Campaigns that convert", "CRM and routing", "Results achieved"],
     href: "/routes#businesses",
   },
   {
