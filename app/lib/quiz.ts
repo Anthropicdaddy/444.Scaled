@@ -3,20 +3,14 @@ export type QuestionKey =
   | "channels"
   | "adSpend"
   | "blocker"
-  | "followUp"
-  | "goal"
-  | "runningFor"
-  | "website";
+  | "goal";
 
 export type Answers = {
   businessType: string;
   channels: string[];
   adSpend: string;
   blocker: string;
-  followUp: string;
   goal: string;
-  runningFor: string;
-  website: "yes-satisfied" | "yes-improve" | "no-want-built" | "no-not-sure";
 };
 
 export type Question = {
@@ -63,7 +57,7 @@ export const questions: Question[] = [
     key: "adSpend",
     eyebrow: "Your ad spend",
     title: "How much have you spent running ads in a normal month?",
-    note: "This is about your ad spend in KSh — not a charge or a package. The minimum most Kenyan businesses start with is around KSh 5,000; we'll help you get more from what you already spend.",
+    note: "This is about your ad spend in KSh — not a charge or a package. The minimum most Kenyan businesses start with is around KSh 5,000; we want to help you get more from it.",
     options: [
       { letter: "A", value: "5,000 – 20,000" },
       { letter: "B", value: "20,000 – 50,000" },
@@ -87,17 +81,6 @@ export const questions: Question[] = [
     ],
   },
   {
-    key: "followUp",
-    eyebrow: "After the click",
-    title: "What happens after someone enquires?",
-    options: [
-      { letter: "A", value: "We reply manually whenever we can" },
-      { letter: "B", value: "We use WhatsApp or a CRM with a set follow-up process" },
-      { letter: "C", value: "Leads go to different people, hard to track" },
-      { letter: "D", value: "Nothing structured yet" },
-    ],
-  },
-  {
     key: "goal",
     eyebrow: "What you want",
     title: "What's the main thing you want from your ads?",
@@ -106,28 +89,6 @@ export const questions: Question[] = [
       { letter: "B", value: "More direct sales or bookings" },
       { letter: "C", value: "Better return on the budget we already spend" },
       { letter: "D", value: "A consistent pipeline every month" },
-    ],
-  },
-  {
-    key: "runningFor",
-    eyebrow: "Your timeline",
-    title: "How long have you been running ads?",
-    options: [
-      { letter: "A", value: "Less than 3 months" },
-      { letter: "B", value: "3 to 12 months" },
-      { letter: "C", value: "Over a year" },
-    ],
-  },
-  {
-    key: "website",
-    eyebrow: "Your site",
-    title: "Do you have a website?",
-    note: "If yes, are you happy with it, or would you like it improved?",
-    options: [
-      { letter: "A", value: "Yes, and I'm satisfied with it" },
-      { letter: "B", value: "Yes, but I'd like it improved" },
-      { letter: "C", value: "No, but I'd like one built" },
-      { letter: "D", value: "No, and I'm not sure" },
     ],
   },
 ];
@@ -149,10 +110,6 @@ export function isValidAnswers(value: unknown): value is Answers {
         answer.every((item) => typeof item === "string" && allowed.includes(item))
       );
     }
-    // For website question, value must be one of the letter options
-    if (q.key === "website") {
-      return typeof answer === "string" && allowed.includes(answer);
-    }
     return typeof answer === "string" && allowed.includes(answer);
   });
 }
@@ -171,7 +128,7 @@ const focusByBlocker: Record<string, { title: string; body: string }> = {
   },
   "Enquiries come in, but follow-up is slow or inconsistent": {
     title: "Close the follow-up gap",
-    body: "You're already paying for the leads. A fast, consistent WhatsApp and CRM follow-up sequence turns more of the enquiries you already have into conversations.",
+    body: "You're already paying for the leads. A fast, consistent follow-up sequence turns more of the enquiries you already have into conversations.",
   },
   "Can't tell which ads are actually making money": {
     title: "Make your ad data usable",
@@ -192,7 +149,7 @@ const focusByBlocker: Record<string, { title: string; body: string }> = {
 };
 
 /**
- * Deterministic fallback tailored to businesses already running ads in Kenya.
+ * Deterministic per-answer tailored direction.
  * The AI assistant in app/lib/ai-tailoring.ts generates bespoke feedback when a
  * Groq key is configured; this keeps the quiz useful if the model is unavailable.
  */
@@ -204,12 +161,6 @@ export function buildTailoredDirection(answers: Answers): TailoredDirection {
 
   const actions: string[] = [];
 
-  if (answers.followUp === "We reply manually whenever we can" || answers.followUp === "Nothing structured yet") {
-    actions.push("Put a simple, consistent follow-up flow in place so paid enquiries don't go cold.");
-  } else if (answers.followUp === "Leads go to different people, hard to track") {
-    actions.push("Route every enquiry to one tracked place so nothing is duplicated or missed.");
-  }
-
   if (answers.goal === "Better return on the budget we already spend") {
     actions.push("Audit the current campaigns first — improve conversion before spending more.");
   } else if (answers.goal === "More qualified leads") {
@@ -220,12 +171,12 @@ export function buildTailoredDirection(answers: Answers): TailoredDirection {
     actions.push(`Treat your ${answers.adSpend.toLowerCase()} monthly ad budget as the baseline to maximise, not a starting price.`);
   }
 
-  // Website-aware actions
-  if (answers.website === "no-want-built" || answers.website === "no-not-sure") {
-    actions.push("Consider building a dedicated site so your ad traffic has a home and can be captured consistently.");
-  } else if (answers.website === "yes-improve") {
-    actions.push("Audit the current website experience — fast mobile load, clear offer, and an obvious next step for ad visitors.");
-  } // if "yes-satisfied", no website-specific action needed
+  // Core actions based on blocker
+  if (answers.blocker === "Can't tell which ads are actually making money") {
+    actions.unshift("Set up clean tracking from first click to closed sale.");
+  } else if (answers.blocker === "Enquiries come in, but follow-up is slow or inconsistent") {
+    actions.unshift("Put a simple, consistent follow-up flow in place so paid enquiries don't go cold.");
+  }
 
   return {
     headline: "Here's where we'd start.",

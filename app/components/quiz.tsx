@@ -126,10 +126,10 @@ export function Quiz() {
           Share your business context
         </p>
         <h1 className="font-display text-[clamp(2.6rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
-          Let&apos;s get tailored guidance
+          Let&#39;s get tailored guidance
         </h1>
         <p className="mt-6 max-w-[640px] text-[18px] leading-[1.75] text-muted sm:text-[20px]">
-          Answer a few questions about your business and ad spend. We&apos;ll give you immediate, personalized insights — no sales pitch, no obligation.
+          We work with businesses already running ads. Tell us what you&apos;re spending and what's getting in the way, and we will tailor how to get more from it.
         </p>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-9">
@@ -138,9 +138,9 @@ export function Quiz() {
           </p>
           <ol className="mt-6 grid gap-5">
             {[
-              "Share what kind of business you run.",
-              "Tell us about your ad spend and what's been working.",
-              "Hear about any challenges you're facing with your ads.",
+              "Tell us about your business.",
+              "Tell us how your ads are doing.",
+              "Get tailored feedback on how to maximise your ad spend.",
             ].map((text, index) => (
               <li key={text} className="flex items-start gap-4">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line font-display text-[13px] font-700 text-ink">
@@ -158,9 +158,9 @@ export function Quiz() {
             onClick={() => setPhase("questions")}
             className="inline-flex items-center justify-center rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31]"
           >
-            Share your context again
+            Start the quiz
           </button>
-          <p className="text-[13px] text-muted">No charge. No obligation. Just honest insights.</p>
+          <p className="text-[13px] text-muted">No charge. No commitment. Just a better fit.</p>
         </div>
       </div>
     );
@@ -178,7 +178,7 @@ export function Quiz() {
           {result.headline}
         </h1>
         <p className="mt-6 max-w-[640px] text-[17px] leading-[1.75] text-muted">
-          Thanks for sharing your business context. Below is your personalized guidance — based purely on what you told us, with no sales follow-up unless you want to reach out.
+          We have sent your answers to 444.Scaled. We will use them to tailor the experience for your business and get in touch at {email.trim() ? <span className="text-ink">{email.trim()}</span> : ""}.
         </p>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-9">
@@ -203,15 +203,13 @@ export function Quiz() {
             <SummaryItem label="Monthly ad spend" value={formatAnswer(answers.adSpend || "")} />
             <SummaryItem label="Running ads on" value={formatAnswer(answers.channels || [])} />
             <SummaryItem label="What's in the way" value={answers.blocker || ""} />
-            <SummaryItem label="After an enquiry" value={answers.followUp || ""} />
             <SummaryItem label="Main goal" value={answers.goal || ""} />
-            <SummaryItem label="Website" value={answers.website || ""} />
           </dl>
         </div>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <Link
-            href={`/contact?name=${encodeURIComponent(firstName.trim())}`}
+            href={`/contact?businessName=${encodeURIComponent(businessName.trim())}`}
             className="inline-flex items-center justify-center rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31]"
           >
             Book a consultation
@@ -311,7 +309,7 @@ export function Quiz() {
           <h1 className="font-display text-[clamp(1.9rem,5vw,3.25rem)] font-800 leading-[1.04] tracking-[-0.045em] text-ink text-balance">
             Where should we send your tailored recommendations?
           </h1>
-          <p className="mt-4 text-[15px] leading-[1.7] text-muted">We&apos;ll send them here.</p>
+          <p className="mt-4 text-[15px] leading-[1.7] text-muted">We will send them here.</p>
 
           <form onSubmit={onSubmit} noValidate className="mt-9 rounded-2xl border border-line bg-white p-6 sm:p-8">
             <div className="hidden" aria-hidden="true">
@@ -320,18 +318,6 @@ export function Quiz() {
             </div>
 
             <div className="grid gap-5">
-              <QuizField label="Business name" htmlFor="quiz-business">
-                <input
-                  id="quiz-business"
-                  type="text"
-                  autoComplete="organization"
-                  placeholder="Your business name"
-                  value={businessName}
-                  onChange={(e) => setBusinessName(e.target.value)}
-                  className={inputClass(false)}
-                />
-              </QuizField>
-
               <QuizField label="First name" htmlFor="quiz-first-name" error={errors.firstName}>
                 <input
                   id="quiz-first-name"
@@ -351,7 +337,7 @@ export function Quiz() {
                   id="quiz-email"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@company.com"
+                  placeholder="you@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className={inputClass(!!errors.email)}
@@ -382,8 +368,7 @@ export function Quiz() {
                     required
                   />
                   <span>
-                    Check this box so 444.Scaled can contact me at the email or phone number I entered about my answers
-                    and how to get more from my ad spend. Check this box to continue.
+                    Check this box so 444.Scaled can contact me at the email or phone number I entered about my answers and how to get more from my ad spend. Check this box to continue.
                   </span>
                 </label>
                 {errors.consent && <p id="quiz-consent-error" className="text-[12px] text-coral">{errors.consent}</p>}
@@ -394,7 +379,7 @@ export function Quiz() {
                 disabled={submitting}
                 className="inline-flex items-center justify-center rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
               >
-                {submitting ? "Sending..." : "See my tailored approach"}
+                {submitting ? "Sending..." : "See my tailored insights"}
               </button>
 
               <div aria-live="polite" className="min-h-[1.25rem]">
