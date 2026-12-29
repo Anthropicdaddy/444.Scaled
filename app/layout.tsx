@@ -14,14 +14,14 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "444.Scaled — Marketing and operations, connected",
+  title: "444.Scaled — Help your ads work harder",
   description:
-    "Campaigns, creative and the systems that turn enquiries into sales — run by one accountable partner.",
+    "We help businesses already running ads get more from their ad spend. Powered by AI, every experience is uniquely tailored to your business — no two are the same.",
   metadataBase: new URL("https://444scaled.com"),
   openGraph: {
-    title: "444.Scaled — Make growth work beyond the campaign",
+    title: "444.Scaled — Make your ad spend unique",
     description:
-      "Campaigns, creative and the systems that turn enquiries into sales — run by one accountable partner.",
+      "Share your business context and get instantly tailored guidance on how to maximise your ad spend. No two businesses get the same advice.",
     type: "website",
   },
 };

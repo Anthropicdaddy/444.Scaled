@@ -9,8 +9,8 @@ const routes = [
     label: "For Businesses",
     title: "Growth + Revenue Operations",
     description:
-      "You’re getting attention. We make sure it turns into tracked enquiries and real sales.",
-    points: ["Campaigns that bring the right leads", "CRM, routing and follow-up", "Clear reporting on what converts"],
+      "You're getting attention. We help you track what matters most.",
+    points: ["Campaigns that bring the right leads", "CRM and routing", "Reporting on what converts"],
     href: "/routes#businesses",
   },
   {
@@ -18,8 +18,8 @@ const routes = [
     label: "For Agencies",
     title: "Production partnerships",
     description:
-      "Extra delivery power behind your brand. Clean handovers. No drama.",
-    points: ["White-label creative and production", "Named contact + QA", "Start with a paid pilot"],
+      "Behind-the-scenes support for your brand. Clean handovers. No drama.",
+    points: ["White-label creative and production", "Named contact + QA", "Start with a focused pilot"],
     href: "/routes#agencies",
   },
   {
@@ -27,7 +27,7 @@ const routes = [
     label: "For Brands",
     title: "Creative & branding",
     description:
-      "A sharper look, a clearer voice, and creative that actually lands.",
+      "A sharper look, a clearer voice, and creative that connects.",
     points: ["Brand direction and identity", "Campaign creative", "Consistency across every touchpoint"],
     href: "/routes#brands",
   },

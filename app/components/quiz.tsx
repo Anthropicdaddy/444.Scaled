@@ -123,13 +123,13 @@ export function Quiz() {
     return (
       <div className="mx-auto max-w-[860px]">
         <p className="mb-5 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-          Get to know you better
+          Share your business context
         </p>
         <h1 className="font-display text-[clamp(2.6rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
-          Take the 2-Minute Quiz
+          Let&apos;s get tailored guidance
         </h1>
         <p className="mt-6 max-w-[640px] text-[18px] leading-[1.75] text-muted sm:text-[20px]">
-          We work with businesses already running ads. Tell us what you&apos;re spending and what&apos;s getting in the way, and we&apos;ll tailor how to get more from it.
+          Answer a few questions about your business and ad spend. We&apos;ll give you immediate, personalized insights — no sales pitch, no obligation.
         </p>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-9">
@@ -138,9 +138,9 @@ export function Quiz() {
           </p>
           <ol className="mt-6 grid gap-5">
             {[
-              "Tell us about your business.",
-              "Tell us how your ads are doing.",
-              "Get tailored feedback on how to maximise your ad spend.",
+              "Share what kind of business you run.",
+              "Tell us about your ad spend and what's been working.",
+              "Hear about any challenges you're facing with your ads.",
             ].map((text, index) => (
               <li key={text} className="flex items-start gap-4">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line font-display text-[13px] font-700 text-ink">
@@ -158,9 +158,9 @@ export function Quiz() {
             onClick={() => setPhase("questions")}
             className="inline-flex items-center justify-center rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31]"
           >
-            Start the quiz
+            Share your context again
           </button>
-          <p className="text-[13px] text-muted">No charge. No commitment. Just a better fit.</p>
+          <p className="text-[13px] text-muted">No charge. No obligation. Just honest insights.</p>
         </div>
       </div>
     );
@@ -172,15 +172,13 @@ export function Quiz() {
     return (
       <div className="mx-auto max-w-[860px]">
         <p className="mb-5 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
-          Your tailored direction
+          Your unique insights
         </p>
         <h1 className="font-display text-[clamp(2.4rem,6.5vw,4.5rem)] font-800 leading-[0.96] tracking-[-0.05em] text-ink text-balance">
           {result.headline}
         </h1>
         <p className="mt-6 max-w-[640px] text-[17px] leading-[1.75] text-muted">
-          We&apos;ve sent your answers to 444.Scaled. We&apos;ll use them to tailor the experience for{" "}
-          <span className="text-ink">{businessName.trim() || "your business"}</span> and get in touch at{" "}
-          <span className="text-ink">{email.trim()}</span>.
+          Thanks for sharing your business context. Below is your personalized guidance — based purely on what you told us, with no sales follow-up unless you want to reach out.
         </p>
 
         <div className="mt-10 rounded-2xl border border-line bg-white p-6 sm:p-9">
