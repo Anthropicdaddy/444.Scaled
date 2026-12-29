@@ -12,6 +12,7 @@ const serviceLinks = [
 const companyLinks = [
   { href: "/routes", label: "Routes" },
   { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -29,7 +30,7 @@ export function SiteFooter() {
               444.Scaled
             </Link>
             <p className="mt-5 max-w-[340px] text-[15px] leading-[1.75] text-[#b8b8b3]">
-              Campaigns, creative and the systems that turn enquiries into sales.
+              Campaigns, creative and the systems behind the sale.
             </p>
             <a
               href="mailto:hello@444scaled.com"
@@ -40,16 +41,11 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-[#8f8f8a]">
-              Services
-            </p>
+            <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-[#8f8f8a]">Services</p>
             <ul className="mt-5 space-y-3">
               {serviceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[14px] text-[#cfcfca] transition-colors hover:text-paper"
-                  >
+                  <Link href={link.href} className="text-[14px] text-[#cfcfca] transition-colors hover:text-paper">
                     {link.label}
                   </Link>
                 </li>
@@ -58,16 +54,11 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-[#8f8f8a]">
-              Company
-            </p>
+            <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-[#8f8f8a]">Company</p>
             <ul className="mt-5 space-y-3">
               {companyLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[14px] text-[#cfcfca] transition-colors hover:text-paper"
-                  >
+                  <Link href={link.href} className="text-[14px] text-[#cfcfca] transition-colors hover:text-paper">
                     {link.label}
                   </Link>
                 </li>
@@ -76,9 +67,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-[#8f8f8a]">
-              Location
-            </p>
+            <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-[#8f8f8a]">Location</p>
             <p className="mt-5 text-[14px] leading-[1.8] text-[#cfcfca]">
               Nairobi, Kenya
               <br />

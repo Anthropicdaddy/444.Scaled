@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
 import { ContactForm } from "./components/contact-form";
+import { RoutePicker } from "./components/route-picker";
 
 const marqueeItems = [
   "Growth Strategy",
@@ -15,66 +15,12 @@ const marqueeItems = [
 ];
 
 const services = [
-  {
-    name: "Growth Strategy",
-    description:
-      "Clear positioning, offers and channel plans built around how your business actually grows.",
-    href: "/services#growth-strategy",
-  },
-  {
-    name: "Campaigns",
-    description:
-      "Paid and organic campaigns planned, launched and optimised around real conversion goals.",
-    href: "/services#campaigns",
-  },
-  {
-    name: "Creative Production",
-    description:
-      "Ads, content and brand assets made to stop the scroll and carry the message through.",
-    href: "/services#creative-production",
-  },
-  {
-    name: "Revenue Operations",
-    description:
-      "Lead capture, routing and follow-up systems so every enquiry has a next step.",
-    href: "/services#revenue-operations",
-  },
-  {
-    name: "Landing Pages",
-    description:
-      "Focused pages built to turn attention into enquiries, bookings and sales.",
-    href: "/services#landing-pages",
-  },
-  {
-    name: "White-label Production",
-    description:
-      "Reliable creative and delivery capacity for agencies, behind your brand.",
-    href: "/services#white-label-production",
-  },
-];
-
-const routes = [
-  {
-    label: "For Businesses",
-    title: "Growth + Revenue Operations",
-    description:
-      "For teams that need campaigns, creative and the systems behind them to work as one. We connect marketing to the way enquiries are handled and closed.",
-    href: "/routes#businesses",
-  },
-  {
-    label: "For Agencies",
-    title: "Production partnerships",
-    description:
-      "Extra hands without the hiring risk. We plug in as a white-label production partner with clear scopes, fast turnaround and QA built in. Paid pilot to start.",
-    href: "/routes#agencies",
-  },
-  {
-    label: "For Brands",
-    title: "Creative & branding",
-    description:
-      "For brands that need a sharper identity and creative that shows up consistently across every touchpoint, from launch to campaign.",
-    href: "/routes#brands",
-  },
+  { name: "Growth Strategy", description: "A clear offer, the right channels, a plan you can actually run.", href: "/services#growth-strategy" },
+  { name: "Campaigns", description: "Ads that bring in the right people — not just clicks.", href: "/services#campaigns" },
+  { name: "Creative Production", description: "Content and visuals built to earn attention and trust.", href: "/services#creative-production" },
+  { name: "Revenue Operations", description: "Every enquiry tracked, routed, and followed up.", href: "/services#revenue-operations" },
+  { name: "Landing Pages", description: "Pages built to turn interest into a real conversation.", href: "/services#landing-pages" },
+  { name: "White-label Production", description: "Quiet, reliable delivery behind your agency’s brand.", href: "/services#white-label-production" },
 ];
 
 const checklist = [
@@ -90,36 +36,29 @@ export default function Home() {
       <SiteHeader />
       <main>
         {/* HERO */}
-        <section className="relative overflow-hidden px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:pt-28">
+        <section className="relative overflow-hidden px-5 pb-18 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:pt-28">
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute left-1/2 top-[-8rem] h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-coral/[0.06] blur-3xl" />
-            <div className="absolute bottom-0 left-[8%] h-52 w-52 rounded-full bg-teal/[0.05] blur-3xl" />
+            <div className="absolute right-[-6rem] top-10 h-72 w-72 rounded-full border border-coral/15" />
+            <div className="absolute right-10 top-24 h-72 w-72 rounded-full border border-line" />
+            <div className="absolute bottom-0 left-[6%] h-44 w-44 rounded-full bg-teal/[0.05] blur-3xl" />
           </div>
 
           <div className="relative mx-auto max-w-[1240px]">
-            <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-              <FloatingAsset src="/assets/3d/char-0.jpg" className="left-0 top-8 w-[150px] -rotate-[8deg]" priority />
-              <FloatingAsset src="/assets/3d/char-1.jpg" className="right-2 top-0 w-[145px] rotate-[7deg]" priority />
-              <FloatingAsset src="/assets/3d/char-4.jpg" className="bottom-6 left-[4%] w-[130px] rotate-[5deg]" />
-              <FloatingAsset src="/assets/3d/char-6.jpg" className="bottom-0 right-[4%] w-[140px] -rotate-[6deg]" />
-            </div>
-
-            <div className="relative z-10 mx-auto max-w-[860px] text-center">
+            <div className="max-w-[980px]">
               <p className="mb-7 inline-flex items-center gap-2.5 font-display text-[12px] font-700 uppercase tracking-[0.2em] text-coral sm:text-[13px]">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
                 Think it. Make it visible.
               </p>
 
-              <h1 className="font-display text-[clamp(2.75rem,8vw,5.6rem)] font-800 leading-[0.93] tracking-[-0.055em] text-ink text-balance">
+              <h1 className="max-w-[960px] font-display text-[clamp(2.8rem,8.2vw,6rem)] font-800 leading-[0.92] tracking-[-0.055em] text-ink text-balance">
                 Make growth work <span className="text-coral">beyond</span> the campaign.
               </h1>
 
-              <p className="mx-auto mt-8 max-w-[700px] text-[17px] leading-[1.75] text-muted sm:text-[20px]">
-                Campaigns, creative and the systems that turn enquiries into sales — run by one
-                accountable partner.
+              <p className="mt-8 max-w-[640px] text-[18px] leading-[1.75] text-muted sm:text-[20px]">
+                Campaigns, creative and the systems that turn enquiries into sales. One accountable partner.
               </p>
 
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Link
                   href="/contact"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 text-[14px] font-medium text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#2a2b31] sm:w-auto"
@@ -137,15 +76,10 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mx-auto mt-14 grid max-w-[560px] grid-cols-4 gap-3 lg:hidden" aria-hidden="true">
-              {(["char-0.jpg", "char-1.jpg", "char-4.jpg", "char-6.jpg"] as const).map((img, i) => (
-                <div
-                  key={img}
-                  className={`overflow-hidden rounded-xl border border-line bg-white shadow-[0_8px_24px_rgba(14,15,20,0.06)] ${i % 2 === 0 ? "-rotate-3" : "rotate-3"}`}
-                >
-                  <Image src={`/assets/3d/${img}`} alt="" width={240} height={240} className="h-auto w-full" />
-                </div>
-              ))}
+            <div className="mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-3">
+              <MiniProof label="Built for" value="Businesses, agencies & brands" />
+              <MiniProof label="Focus" value="From first click to closed sale" />
+              <MiniProof label="Based in" value="Nairobi, working worldwide" />
             </div>
           </div>
         </section>
@@ -178,9 +112,8 @@ export default function Home() {
                 <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
                   Marketing and operations, <span className="text-coral">connected.</span>
                 </h2>
-                <p className="mt-6 max-w-[620px] text-[17px] leading-[1.75] text-muted">
-                  Six capabilities that work together, so the work that brings people in is connected
-                  to what happens next.
+                <p className="mt-6 max-w-[600px] text-[17px] leading-[1.75] text-muted">
+                  The work that brings people in, tied to the system that closes them.
                 </p>
               </div>
               <Link href="/services" className="inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-coral">
@@ -196,16 +129,10 @@ export default function Home() {
                   className="group rounded-2xl border border-line bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_12px_32px_rgba(14,15,20,0.05)]"
                 >
                   <div className="mb-8 flex items-start justify-between gap-4">
-                    <span className="font-display text-[12px] font-700 tracking-[0.08em] text-coral">
-                      0{index + 1}
-                    </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-[14px] text-muted transition-colors group-hover:border-coral/30 group-hover:text-coral" aria-hidden="true">
-                      ↗
-                    </span>
+                    <span className="font-display text-[12px] font-700 tracking-[0.08em] text-coral">0{index + 1}</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-[14px] text-muted transition-colors group-hover:border-coral/30 group-hover:text-coral" aria-hidden="true">↗</span>
                   </div>
-                  <h3 className="font-display text-[1.35rem] font-700 leading-[1.1] tracking-[-0.03em] text-ink">
-                    {service.name}
-                  </h3>
+                  <h3 className="font-display text-[1.35rem] font-700 leading-[1.1] tracking-[-0.03em] text-ink">{service.name}</h3>
                   <p className="mt-3 text-[15px] leading-[1.7] text-muted">{service.description}</p>
                 </Link>
               ))}
@@ -213,7 +140,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PICK YOUR ROUTE (dark) */}
+        {/* PICK YOUR ROUTE (interactive) */}
         <section className="bg-ink px-5 py-20 text-paper sm:px-8 sm:py-28">
           <div className="mx-auto max-w-[1240px]">
             <div className="max-w-[760px]">
@@ -224,43 +151,83 @@ export default function Home() {
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-paper text-balance">
                 Three ways to work with us.
               </h2>
-              <p className="mt-6 max-w-[620px] text-[17px] leading-[1.75] text-[#b8b8b3]">
-                Different starting points, same standard: clear scope, accountable delivery, and work
-                that connects.
+              <p className="mt-6 max-w-[600px] text-[17px] leading-[1.75] text-[#b8b8b3]">
+                Different starting points. Same standard.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
-              {routes.map((route) => (
-                <Link
-                  key={route.title}
-                  href={route.href}
-                  className="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition-all duration-200 hover:-translate-y-1 hover:border-coral/40 hover:bg-white/[0.07] sm:p-8"
+            <div className="mt-14">
+              <RoutePicker />
+            </div>
+          </div>
+        </section>
+
+        {/* WORK / CASE STUDY */}
+        <section className="px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-[1240px]">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-[720px]">
+                <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
+                  Selected work
+                </p>
+                <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
+                  Real work. <span className="text-coral">Real systems.</span>
+                </h2>
+              </div>
+              <Link href="/work" className="inline-flex items-center gap-2 text-[14px] font-medium text-ink transition-colors hover:text-coral">
+                View work <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="mt-14 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+              <Link
+                href="/work/nkm-legal"
+                className="group relative overflow-hidden rounded-2xl border border-line bg-white p-8 transition-all duration-200 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_16px_40px_rgba(14,15,20,0.06)] sm:p-10"
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="rounded-full border border-line bg-mist px-3 py-1 text-[11px] font-medium tracking-[0.02em] text-muted">Law firm</span>
+                  <span className="rounded-full border border-line bg-mist px-3 py-1 text-[11px] font-medium tracking-[0.02em] text-muted">Revenue operations</span>
+                  <span className="rounded-full border border-line bg-mist px-3 py-1 text-[11px] font-medium tracking-[0.02em] text-muted">AI assistant</span>
+                </div>
+                <p className="mt-10 font-display text-[13px] font-700 uppercase tracking-[0.16em] text-coral">NKM Advocates</p>
+                <h3 className="mt-4 max-w-[620px] font-display text-[clamp(1.8rem,4vw,3.2rem)] font-800 leading-[1.02] tracking-[-0.04em] text-ink">
+                  From enquiries to signed clients.
+                </h3>
+                <p className="mt-5 max-w-[560px] text-[16px] leading-[1.8] text-muted">
+                  We built the website, lead capture, tracking and an AI assistant — so every enquiry gets a fast, clear next step.
+                </p>
+                <div className="mt-10 flex items-center gap-2 text-[14px] font-medium text-ink">
+                  Read the case study
+                  <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                </div>
+                <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-coral/10" aria-hidden="true" />
+              </Link>
+
+              <div className="rounded-2xl border border-line bg-mist p-8 sm:p-10">
+                <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-muted">What changed</p>
+                <ul className="mt-8 space-y-5">
+                  <Outcome text="A website built to convert, not just look good." />
+                  <Outcome text="Lead capture and tracking across the funnel." />
+                  <Outcome text="An AI assistant to answer and qualify enquiries." />
+                  <Outcome text="One clear system from first message to consultation." />
+                </ul>
+                <a
+                  href="https://nkmlegaladvo.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-10 inline-flex items-center gap-2 text-[14px] font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral/40"
                 >
-                  <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-coral">
-                    {route.label}
-                  </p>
-                  <h3 className="mt-5 font-display text-[1.7rem] font-700 leading-[1.1] tracking-[-0.035em] text-paper sm:text-[1.9rem]">
-                    {route.title}
-                  </h3>
-                  <p className="mt-5 flex-1 text-[15px] leading-[1.75] text-[#c9c9c4]">
-                    {route.description}
-                  </p>
-                  <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
-                    <span className="text-[13px] text-[#9f9f9a]">
-                      {route.label === "For Agencies" ? "Paid pilot to start" : "See the route"}
-                    </span>
-                    <span className="text-coral transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-                  </div>
-                </Link>
-              ))}
+                  Visit nkmlegaladvo.com <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ABOUT TEASER */}
-        <section className="px-5 py-20 sm:px-8 sm:py-28">
-          <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <section className="border-t border-line px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
               <p className="mb-5 flex items-center gap-3 font-display text-[12px] font-700 uppercase tracking-[0.18em] text-coral">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-coral" aria-hidden="true" />
@@ -271,10 +238,8 @@ export default function Home() {
                 <br />
                 systems always.
               </h2>
-              <p className="mt-7 max-w-[560px] text-[17px] leading-[1.8] text-muted">
-                444.Scaled connects the work that gets attention with the systems that turn that
-                attention into sales. One team plans, makes and runs it — so nothing gets lost
-                between the campaign and the follow-up.
+              <p className="mt-7 max-w-[540px] text-[17px] leading-[1.8] text-muted">
+                Good marketing dies in messy follow-up. We connect the work that gets attention to the system that closes the sale.
               </p>
               <Link
                 href="/about"
@@ -284,34 +249,21 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-start">
-              <div className="rounded-2xl border border-line bg-mist p-7 sm:p-8">
-                <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-muted">
-                  How we work
-                </p>
-                <ul className="mt-6 space-y-4">
-                  {checklist.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.7] text-ink">
-                      <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-2xl border border-line bg-white shadow-[0_14px_40px_rgba(14,15,20,0.08)] sm:mx-0">
-                <Image
-                  src="/assets/3d/char-2.jpg"
-                  alt="3D visual character"
-                  width={440}
-                  height={440}
-                  className="h-auto w-full"
-                />
-              </div>
+            <div className="rounded-2xl border border-line bg-mist p-7 sm:p-8">
+              <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-muted">How we work</p>
+              <ul className="mt-6 space-y-4">
+                {checklist.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.7] text-ink">
+                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* CONTACT / CTA */}
+        {/* CONTACT */}
         <section className="border-t border-line bg-mist/50 px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
@@ -322,7 +274,7 @@ export default function Home() {
               <h2 className="font-display text-[clamp(2rem,5.5vw,4rem)] font-800 leading-[0.96] tracking-[-0.045em] text-ink text-balance">
                 Book a consultation.
               </h2>
-              <p className="mt-6 max-w-[480px] text-[17px] leading-[1.8] text-muted">
+              <p className="mt-6 max-w-[460px] text-[17px] leading-[1.8] text-muted">
                 Tell us what you’re trying to grow. We’ll come back with a clear next step.
               </p>
 
@@ -331,12 +283,7 @@ export default function Home() {
                 <ContactDetail label="Phone" value="[MY NUMBER]" href="tel:+254700000000" />
                 <ContactDetail label="Location" value="Nairobi, Kenya · Worldwide" />
               </div>
-
-              <p className="mt-10 text-[13px] leading-[1.7] text-muted">
-                Prefer email? Write to us directly and include what you’re building and which route fits best.
-              </p>
             </div>
-
             <div>
               <ContactForm />
             </div>
@@ -348,31 +295,25 @@ export default function Home() {
   );
 }
 
-function FloatingAsset({
-  src,
-  className,
-  priority,
-}: {
-  src: string;
-  className: string;
-  priority?: boolean;
-}) {
+function MiniProof({ label, value }: { label: string; value: string }) {
   return (
-    <div className={`absolute overflow-hidden rounded-2xl border border-line bg-white shadow-[0_14px_40px_rgba(14,15,20,0.08)] ${className}`}>
-      <Image src={src} alt="" width={300} height={300} className="h-auto w-full" priority={priority} />
+    <div className="border-l border-line pl-4">
+      <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">{label}</p>
+      <p className="mt-2 text-[15px] leading-[1.6] text-ink">{value}</p>
     </div>
   );
 }
 
-function ContactDetail({
-  label,
-  value,
-  href,
-}: {
-  label: string;
-  value: string;
-  href?: string;
-}) {
+function Outcome({ text }: { text: string }) {
+  return (
+    <li className="flex items-start gap-3 text-[15px] leading-[1.75] text-ink">
+      <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+      <span>{text}</span>
+    </li>
+  );
+}
+
+function ContactDetail({ label, value, href }: { label: string; value: string; href?: string }) {
   return (
     <div>
       <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">{label}</p>

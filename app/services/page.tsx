@@ -6,7 +6,7 @@ import { SiteFooter } from "../components/site-footer";
 export const metadata: Metadata = {
   title: "Services — 444.Scaled",
   description:
-    "Growth strategy, campaigns, creative production, revenue operations, landing pages and white-label production — connected by one accountable partner.",
+    "Growth strategy, campaigns, creative, revenue operations, landing pages and white-label production.",
 };
 
 const services = [
@@ -14,73 +14,43 @@ const services = [
     id: "growth-strategy",
     number: "01",
     name: "Growth Strategy",
-    description:
-      "Clear positioning, offers and channel plans built around how your business actually grows.",
-    points: [
-      "Positioning and offer clarity",
-      "Channel and budget direction",
-      "A practical plan tied to execution",
-    ],
+    description: "Know what to say, where to show up, and what to do next.",
+    points: ["Positioning and offer", "Channel plan that fits the budget", "A clear path from click to sale"],
   },
   {
     id: "campaigns",
     number: "02",
     name: "Campaigns",
-    description:
-      "Paid and organic campaigns planned, launched and optimised around real conversion goals.",
-    points: [
-      "Campaign setup and management",
-      "Creative and messaging aligned to the offer",
-      "Ongoing optimisation based on performance",
-    ],
+    description: "Get in front of the right people and bring them in.",
+    points: ["Paid and organic campaigns", "Messaging that matches the offer", "Ongoing tuning based on results"],
   },
   {
     id: "creative-production",
     number: "03",
     name: "Creative Production",
-    description:
-      "Ads, content and brand assets made to stop the scroll and carry the message through.",
-    points: [
-      "Campaign and social creative",
-      "Video and short-form content",
-      "Assets built for the channels that matter",
-    ],
+    description: "Work that looks good and does its job.",
+    points: ["Ads and social content", "Video and short-form", "Assets built for the channels you use"],
   },
   {
     id: "revenue-operations",
     number: "04",
     name: "Revenue Operations",
-    description:
-      "Lead capture, routing and follow-up systems so every enquiry has a next step.",
-    points: [
-      "CRM and lead routing setup",
-      "WhatsApp and follow-up workflows",
-      "Visibility from enquiry to sale",
-    ],
+    description: "Make sure every enquiry gets handled.",
+    points: ["CRM and lead routing", "WhatsApp and follow-up flows", "Tracking from enquiry to sale"],
   },
   {
     id: "landing-pages",
     number: "05",
     name: "Landing Pages",
-    description:
-      "Focused pages built to turn attention into enquiries, bookings and sales.",
-    points: [
-      "Clear messaging and structure",
-      "Built for speed and conversion",
-      "Connected to your forms and CRM",
-    ],
+    description: "One page. One goal. Fewer drop-offs.",
+    points: ["Sharp copy and structure", "Fast and mobile-first", "Connected to your forms and CRM"],
   },
   {
     id: "white-label-production",
     number: "06",
     name: "White-label Production",
-    description:
-      "Reliable creative and delivery capacity for agencies, behind your brand.",
-    points: [
-      "Delivery under your brand",
-      "Clear scopes and handovers",
-      "QA before anything reaches your client",
-    ],
+    description: "Extra hands for your agency. Your brand, our delivery.",
+    points: ["Quiet delivery under your name", "Clear scopes and deadlines", "QA before it reaches your client"],
   },
 ];
 
@@ -98,9 +68,8 @@ export default function ServicesPage() {
             <h1 className="max-w-[980px] font-display text-[clamp(2.4rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
               Marketing and operations, <span className="text-coral">connected.</span>
             </h1>
-            <p className="mt-7 max-w-[680px] text-[18px] leading-[1.8] text-muted">
-              Six capabilities that can work together or on their own. The point is simple: the work
-              that brings people in should be connected to what happens after they arrive.
+            <p className="mt-7 max-w-[640px] text-[18px] leading-[1.8] text-muted">
+              Six ways we help. Use one, or connect them all.
             </p>
           </div>
         </section>
@@ -115,22 +84,16 @@ export default function ServicesPage() {
               >
                 <div>
                   <div className="flex items-center gap-4">
-                    <span className="font-display text-[12px] font-700 tracking-[0.08em] text-coral">
-                      {service.number}
-                    </span>
+                    <span className="font-display text-[12px] font-700 tracking-[0.08em] text-coral">{service.number}</span>
                     <span className="h-px flex-1 bg-line" aria-hidden="true" />
                   </div>
                   <h2 className="mt-6 font-display text-[clamp(1.8rem,4vw,3rem)] font-800 leading-[1] tracking-[-0.04em] text-ink">
                     {service.name}
                   </h2>
-                  <p className="mt-5 max-w-[480px] text-[16px] leading-[1.8] text-muted">
-                    {service.description}
-                  </p>
+                  <p className="mt-5 max-w-[460px] text-[16px] leading-[1.8] text-muted">{service.description}</p>
                 </div>
                 <div className="lg:border-l lg:border-line lg:pl-12">
-                  <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">
-                    What this includes
-                  </p>
+                  <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">What this includes</p>
                   <ul className="mt-5 space-y-4">
                     {service.points.map((point) => (
                       <li key={point} className="flex items-start gap-3 text-[15px] leading-[1.75] text-ink">
@@ -149,23 +112,17 @@ export default function ServicesPage() {
           <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-6 rounded-2xl bg-ink px-7 py-10 text-paper sm:px-10 sm:py-12 lg:flex-row lg:items-center">
             <div>
               <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-800 leading-[1] tracking-[-0.04em]">
-                Not sure which service you need?
+                Not sure where to start?
               </h2>
-              <p className="mt-4 max-w-[560px] text-[16px] leading-[1.75] text-[#c9c9c4]">
-                Start with the route that fits your situation. We’ll help you scope the right next step.
+              <p className="mt-4 max-w-[520px] text-[16px] leading-[1.75] text-[#c9c9c4]">
+                Pick the route that fits. We’ll handle the rest.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/routes"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-[14px] font-medium text-paper transition-colors hover:border-white/50 hover:bg-white/5"
-              >
+              <Link href="/routes" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-[14px] font-medium text-paper transition-colors hover:border-white/50 hover:bg-white/5">
                 Find your route
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]"
-              >
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-coral px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ff6247]">
                 Book a consultation <span aria-hidden="true">↗</span>
               </Link>
             </div>

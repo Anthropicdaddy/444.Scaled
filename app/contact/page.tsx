@@ -6,8 +6,7 @@ import { ContactForm } from "../components/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact — 444.Scaled",
-  description:
-    "Book a consultation with 444.Scaled. Tell us what you're trying to grow and we'll come back with a clear next step.",
+  description: "Book a consultation with 444.Scaled. Tell us what you're trying to grow.",
 };
 
 function normalizeRoute(value: string | string[] | undefined): string {
@@ -49,8 +48,8 @@ export default function ContactPage({
               <h1 className="max-w-[760px] font-display text-[clamp(2.4rem,7vw,5rem)] font-800 leading-[0.94] tracking-[-0.05em] text-ink text-balance">
                 Book a consultation.
               </h1>
-              <p className="mt-7 max-w-[500px] text-[18px] leading-[1.8] text-muted">
-                Tell us what you’re trying to grow. We’ll come back with a clear, practical next step.
+              <p className="mt-7 max-w-[480px] text-[18px] leading-[1.8] text-muted">
+                Tell us what you’re trying to grow. We’ll come back with a clear next step.
               </p>
 
               <div className="mt-10 space-y-6">
@@ -60,22 +59,11 @@ export default function ContactPage({
               </div>
 
               <div className="mt-12 rounded-2xl border border-line bg-mist p-6">
-                <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-muted">
-                  What to include
-                </p>
+                <p className="font-display text-[12px] font-700 uppercase tracking-[0.16em] text-muted">Good to include</p>
                 <ul className="mt-4 space-y-3 text-[15px] leading-[1.7] text-ink">
-                  <li className="flex items-start gap-3">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                    <span>What you’re building or selling</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                    <span>Where growth is getting stuck</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                    <span>The route that feels closest to your need</span>
-                  </li>
+                  <li className="flex items-start gap-3"><span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" /><span>What you’re selling</span></li>
+                  <li className="flex items-start gap-3"><span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" /><span>Where growth is stuck</span></li>
+                  <li className="flex items-start gap-3"><span className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" /><span>The route that feels closest</span></li>
                 </ul>
               </div>
             </div>
@@ -93,17 +81,7 @@ export default function ContactPage({
   );
 }
 
-function ContactDetail({
-  label,
-  value,
-  href,
-  note,
-}: {
-  label: string;
-  value: string;
-  href?: string;
-  note?: string;
-}) {
+function ContactDetail({ label, value, href, note }: { label: string; value: string; href?: string; note?: string }) {
   return (
     <div>
       <p className="font-display text-[11px] font-700 uppercase tracking-[0.16em] text-muted">{label}</p>

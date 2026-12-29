@@ -8,6 +8,7 @@ const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/routes", label: "Routes" },
   { href: "/about", label: "About" },
+  { href: "/work", label: "Work" },
 ];
 
 export function SiteHeader() {
@@ -29,7 +30,7 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
           {navLinks.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
             return (
               <Link
                 key={link.href}
@@ -63,26 +64,17 @@ export function SiteHeader() {
           onClick={() => setOpen((v) => !v)}
         >
           <span className="relative block h-3.5 w-4" aria-hidden="true">
-            <span
-              className={`absolute left-0 top-0 block h-px w-4 bg-current transition-transform ${open ? "translate-y-[6px] rotate-45" : ""}`}
-            />
-            <span
-              className={`absolute left-0 top-[6px] block h-px w-4 bg-current transition-opacity ${open ? "opacity-0" : "opacity-100"}`}
-            />
-            <span
-              className={`absolute left-0 top-[12px] block h-px w-4 bg-current transition-transform ${open ? "translate-y-[-6px] -rotate-45" : ""}`}
-            />
+            <span className={`absolute left-0 top-0 block h-px w-4 bg-current transition-transform ${open ? "translate-y-[6px] rotate-45" : ""}`} />
+            <span className={`absolute left-0 top-[6px] block h-px w-4 bg-current transition-opacity ${open ? "opacity-0" : "opacity-100"}`} />
+            <span className={`absolute left-0 top-[12px] block h-px w-4 bg-current transition-transform ${open ? "translate-y-[-6px] -rotate-45" : ""}`} />
           </span>
         </button>
       </div>
 
-      <div
-        id="mobile-nav"
-        className={`border-t border-line bg-paper px-5 pb-6 pt-4 md:hidden ${open ? "block" : "hidden"}`}
-      >
+      <div id="mobile-nav" className={`border-t border-line bg-paper px-5 pb-6 pt-4 md:hidden ${open ? "block" : "hidden"}`}>
         <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
           {navLinks.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
             return (
               <Link
                 key={link.href}
